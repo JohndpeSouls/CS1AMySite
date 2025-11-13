@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>payroll</title>
+    <style>
+
+    </style>
+
+</head>
+<button onclick="window.location.href='index.html'" class="buttonSty1" >return to home</button>
+<body style="background-color: black;">
+
+<div class="container">
+  <label>Employee Name:</label>
+  <input type="text" id="empName" placeholder="Enter name">
+
+  <label>Days Worked:</label>
+  <input type="number" id="daysWorked" min="0">
+
+  <label>Daily Rate:</label>
+  <input type="number" id="dailyRate" min="0" step="0.01">
+
+  <label>Deduction Amount:</label>
+  <input type="number" id="deduction" min="0" step="0.01">
+
+  <div class="buttons">
+    <button onclick="addEmployee()">Add Employee</button>
+    <button class="delete" onclick="deleteEmployee()">Delete Employee</button>
+
+<br>
+
+<h2>Employee Payroll Table</h2> 
+
+<table id="payrollTable">
+  <thead>
+    <tr>
+      <th>No.</th>
+      <th>Employee Name</th>
+      <th>Days Worked</th>
+      <th>Daily Rate</th>
+      <th>Gross Pay</th>
+      <th>Deductions</th>
+      <th>Net Pay</th>
+    </tr>
+  </thead>
+  <tbody id="tableBody"></tbody>
+  <tfoot>
+    <tr>
+      <td colspan="4">Total</td>
+      <td id="totalGross" class="total-num">0.00</td>
+      <td id="totalDeduct" class="total-num">0.00</td>
+      <td id="totalNet" class="total-num">0.00</td>
+    </tr>
+  </tfoot>
+</table>
+
+<script>
+  let employees = [];
+
+  function addEmployee() {
+    const name = document.getElementById("empName").value.trim();
+    const days = parseFloat(document.getElementById("daysWorked").value);
+    const rate = parseFloat(document.getElementById("dailyRate").value);
+    const deduction = parseFloat(document.getElementById("deduction").value);
+
+    if (!name || isNaN(days) || isNaN(rate) || isNaN(deduction)) {
+      alert("Please fill in all fields correctly.");
+      return;
+    }
+
+    const gross = days * rate;
+    const net = gross - deduction;
+
+    employees.push({ name, days, rate, gross, deduction, net });
+    updateTable();
+
+    // clear inputs
+    document.getElementById("empName").value = "";
+    document.getElementById("daysWorked").value = "";
+    document.getElementById("dailyRate").value = "";
+    document.getElementById("deduction").value = "";
+  }
+
+  function deleteEmployee() {
+    if (employees.length === 0) {
+      alert("No employees to delete!");
+      return;
+    }
+
+    const line = parseInt(prompt("Enter the line number to delete:"));
+    if (isNaN(line) || line < 1 || line > employees.length) {
+      alert("Invalid line number!");
+      return;
+    }
+
+    employees.splice(line - 1, 1);
+    updateTable();
+  }
+
+  function updateTable() {
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = "";
+
+    let totalGross = 0, totalDeduct = 0, totalNet = 0;
+
+    employees.forEach((emp, index) => {
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <td>${index + 1}</td>
+        <td>${emp.name}</td>
+        <td>${emp.days}</td>
+        <td>${emp.rate.toFixed(2)}</td>
+        <td>${emp.gross.toFixed(2)}</td>
+        <td>${emp.deduction.toFixed(2)}</td>
+        <td>${emp.net.toFixed(2)}</td>
+      `;
+
+      tbody.appendChild(row);
+
+      totalGross += emp.gross;
+      totalDeduct += emp.deduction;
+      totalNet += emp.net;
+    });
+
+    document.getElementById("totalGross").textContent = totalGross.toFixed(2);
+    document.getElementById("totalDeduct").textContent = totalDeduct.toFixed(2);
+    document.getElementById("totalNet").textContent = totalNet.toFixed(2);
+  }
+</script>
+
+</body>
+</html>

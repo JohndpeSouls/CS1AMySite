@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Looping</title>
+
+    <style>
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+        
+
+    </style>
+
+
+
+</head>
+<body style="background-color: black;">
+    <button onclick="window.location.href='index.html'" class="buttonSty1" >return to home</button>
+    <div style="text-align: center;"></div>
+    <h1 class="headerSty1">Looping</h1>
+    <h2 class="headerSty1">While, Do while, and for loops</h2>
+
+    <br>
+
+<div class="form1">
+
+    <div class="row">
+        <label class="labelSty2">Enter Factorial:</label>
+        <input type="number" id="factor">
+        <button onclick="calculateFactor()">Calculate</button>
+    </div>
+    <div class="output" id="result" style="color: blue;"></div>
+
+    <div class="row">
+        <label class="labelSty2">Enter Sum:</label>
+        <input type="number" id="sum">
+        <button onclick="calculateSum()">Calculate</button>
+    </div>
+    <div class="output" id="result2" style="color: blue;"></div>
+
+    <div class="row">
+        <label class="labelSty2">Enter Average:</label>
+        <input type="number" id="ave">
+        <button onclick="calculateAve()">Calculate</button>
+    </div>
+    <div class="output" id="result3" style="color: blue;"></div>
+
+</div>
+    
+
+    <script>
+        function calculateFactor()
+        {
+            let a = parseFloat(document.getElementById("factor").value);
+            if (isNaN(a)) 
+            {
+                document.getElementById("result").textContent = "Please enter valid numbers!";
+                return;
+            }
+            
+            let result = 1;
+            let i = 1;
+
+            while (i <= a) 
+            {
+                result *= i;
+                i++;
+            }
+            document.getElementById("result").textContent = `Result: ${result}`;
+
+        }
+
+        function calculateSum()
+        {
+            let a = parseFloat(document.getElementById("sum").value);
+            if (isNaN(a)) 
+            {
+                document.getElementById("result").textContent = "Please enter valid numbers!";
+                return;
+            }
+            
+            let result2 = 0;
+            let i = 1;
+
+            do {
+                result2 += i;
+                i++;
+            } while (i <= a);
+            
+
+            document.getElementById("result2").textContent = `Result: ${result2}`;
+
+        }
+
+        function calculateAve()
+        {
+            let a = parseFloat(document.getElementById("ave").value);
+            if (isNaN(a)) 
+            {
+                document.getElementById("result").textContent = "Please enter valid numbers!";
+                return;
+            }
+            
+            let aver = 0;
+            let result3 = 0;
+            for(let i = 1; i <= a;i++)
+            {
+                aver += i;
+            }
+
+            result3 = aver / a;
+            
+
+            document.getElementById("result3").textContent = `Result: ${result3}`;
+        }
+
+    </script>

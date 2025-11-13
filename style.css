@@ -1,0 +1,145 @@
+
+.topBar {
+    background-color: blue;
+    height: 50px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Add some padding so content doesn’t hide behind the bar */
+
+    .form1 {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; 
+        align-items: center;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;         
+    }
+
+    .designHeaders {
+        padding-top: 20px;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        justify-content: top;
+    }
+
+    select {
+        background-color: black;
+        color:green;
+        font-size: 16px;
+        padding: 8px;
+    }
+
+
+.titlePage {
+    margin: 0;
+    padding-top: 70px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color:green;
+}
+
+.headerSty1 {
+    text-align: center;
+    font-family: "Source Sans Pro", sans-serif;
+    font-weight: normal;
+    color:green;
+}
+
+.headerSty2 {
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    color: blue;
+    font-weight: normal;
+}
+
+/* For buttons drop down*/
+
+.buttonRow select {
+    padding: 8px;
+    font-size: 16px;
+}
+
+.buttonSty1{
+    background-color: black;
+    color: white;
+    font-family: sans-serif;
+    font-size: 16px;
+}
+
+.buttonSty2 {
+    background-color: black;
+    color: blue;
+    font-size: 16px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.labelSty1{
+    color: green;
+    font-size: 16px;
+    font-family: sans-serif;
+}
+
+.labelSty2 {
+    color: blue;
+    font-size: 10px;
+    font-family: sans-serif;
+    text-align: center;
+}
+
+.res {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: blue; 
+}
+
+.container {
+  display: grid;
+  color: green;
+  grid-template-columns: 150px 200px;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/*The table in payroll*/
+
+table {
+  width: 700px;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+th, td {
+  border: 1px solid green;  /*grid*/
+  padding: 16px 20px;
+  color: green;
+}
+
+th {
+  background-color: black;
+  font-weight: italic;
+}
+
+tfoot td {
+  font-weight: bold;
+  color: green;
+}
+
+.total-num {
+  color: blue;
+}

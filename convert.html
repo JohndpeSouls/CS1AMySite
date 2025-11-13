@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Conversion of Units</title>
+
+    <style>
+
+        button {
+            padding: 10px;
+            cursor: pointer;
+        }
+        
+
+    </style>
+
+
+
+</head>
+<body style="background-color: black;">
+    <button onclick="window.location.href='index.html'" class="buttonSty1" >return to home</button>
+    <h1 class="headerSty2">Fahrenheit to Celsius vice versa</h1>
+    <br>
+    <label class="labelSty1">Enter number:</label>
+    <input type="number" id="num1">
+
+
+    <select id="operation">
+    <option value="F_C">Fahrenheit to Celsius</option>
+    <option value="C_F">Celsius to Fahrenheit</option>
+    </select>
+
+    <button onclick="calculate()">Calculate</button>
+    <br>
+
+    <div class="res" id="result"></div>
+
+    <h1 class="headerSty2">Feet to Meters vice versa</h1>
+    <br>
+    <label class="labelSty1">Enter number:</label>
+    <input type="number" id="num2">
+
+
+    <select id="operation2">
+    <option value="M_F">Feet to Meters</option>
+    <option value="F_M">Meters to Feet</option>
+    </select>
+
+    <button onclick="calculateMtF()">Calculate</button>
+
+    
+    <div class="res" id="result2"></div>
+
+   <script>
+    function calculate() {
+        let a = parseFloat(document.getElementById("num1").value);
+        const base = 32;
+        let op = document.getElementById("operation").value; 
+
+        if (isNaN(a)) {
+            document.getElementById("result").textContent = "Please enter valid numbers!";
+            return;
+        }
+
+        let result;
+        switch(op) {
+            case "F_C":
+                result = (a - base) * 5 / 9;
+                break;
+
+            case "C_F":
+                result = (a * 9 / 5) + 32;
+                break;
+        }
+
+        document.getElementById("result").textContent = `Result: ${result}`;
+    }
+
+
+    function calculateMtF() {
+        let b = parseFloat(document.getElementById("num2").value);
+        let op2 = document.getElementById("operation2").value; 
+
+        if (isNaN(b)) {
+            document.getElementById("result2").textContent = "Please enter valid numbers!";
+            return;
+        }
+
+        let result2;
+        switch(op2) {
+            case "F_M":
+                result2 = b * 3.281;
+                break;
+
+            case "M_F":
+                result2 = b * 0.3048;
+                break;
+        }
+
+        document.getElementById("result2").textContent = `Result: ${result2}`;
+    }
+</script>
+
+    
+</body>
+</html>
